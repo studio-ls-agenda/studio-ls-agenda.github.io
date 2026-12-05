@@ -10,7 +10,7 @@ export const APP = {
   nome: 'Studio LS',
   /** Nome curto (aparece embaixo do ícone na tela inicial). */
   nomeCurto: 'Studio LS',
-  descricao: 'Aplicativo pessoal que funciona offline',
+  descricao: 'Agenda de atendimentos do Studio LS',
   /** Cor principal (botões, destaques, barra do sistema). */
   corPrimaria: '#8e4ec6',
   /**
