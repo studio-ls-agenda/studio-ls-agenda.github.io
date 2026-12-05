@@ -25,8 +25,8 @@ export default defineConfig({
         scope: BASE,
         display: 'standalone',
         orientation: somenteCelular ? 'portrait' : 'any',
-        background_color: '#f6f7f9',
-        theme_color: APP.corPrimaria,
+        background_color: APP.corFundo,
+        theme_color: APP.corFundo,
         icons: [
           { src: 'icone-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icone-512.png', sizes: '512x512', type: 'image/png' },

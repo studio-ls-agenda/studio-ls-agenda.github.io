@@ -52,6 +52,6 @@ export interface Config {
 }
 
 export const CONFIG_PADRAO: Config = {
-  tema: 'sistema',
+  tema: 'escuro', // a marca é preta com rose gold
   primeiro_dia_semana: 0,
 };

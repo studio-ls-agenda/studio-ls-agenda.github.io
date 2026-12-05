@@ -3,9 +3,9 @@ import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-// Fundo do ícone "maskable" = cor principal do app (app.config.ts)
+// Fundo do ícone "maskable" = cor de fundo da marca (app.config.ts)
 const config = await readFile(new URL('../src/app.config.ts', import.meta.url), 'utf8');
-const corFundo = config.match(/corPrimaria:\s*'(#[0-9a-fA-F]{6})'/)?.[1] ?? '#2f6fed';
+const corFundo = config.match(/corFundo:\s*'(#[0-9a-fA-F]{6})'/)?.[1] ?? '#2f6fed';
 
 const svg = await readFile(new URL('../public/favicon.svg', import.meta.url));
 const destino = (nome) => fileURLToPath(new URL(`../public/${nome}`, import.meta.url));

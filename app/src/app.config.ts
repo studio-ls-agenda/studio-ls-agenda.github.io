@@ -12,7 +12,9 @@ export const APP = {
   nomeCurto: 'Studio LS',
   descricao: 'Agenda de atendimentos do Studio LS',
   /** Cor principal (botões, destaques, barra do sistema). */
-  corPrimaria: '#8e4ec6',
+  corPrimaria: '#b76e79',
+  /** Cor de fundo da marca (barra do sistema, tela de abertura, fundo do ícone). */
+  corFundo: '#0b0b0c',
   /**
    * Em quais aparelhos o app será usado. Muda o layout:
    *  • só 'celular'           → layout de celular em qualquer tela, orientação retrato

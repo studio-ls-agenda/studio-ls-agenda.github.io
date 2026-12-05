@@ -1,4 +1,5 @@
-/* ============ Tokens de design ============ */
+/* ============ Tokens de design ============
+   Studio LS: tema escuro com tons quentes (marca preta + rose gold). */
 :root {
   color-scheme: light;
   --fundo: #f4f5f8;
@@ -28,15 +29,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
     color-scheme: dark;
-    --fundo: #111418;
-    --superficie: #1a1e24;
-    --superficie-2: #232831;
-    --borda: #2e3440;
-    --texto: #e8ebf0;
-    --texto-2: #9aa3b2;
-    --primaria: color-mix(in srgb, var(--primaria-app, #2f6fed) 65%, white);
-    --primaria-texto: #0b1220;
-    --primaria-suave: color-mix(in srgb, var(--primaria-app, #2f6fed) 25%, #111418);
+    --fundo: #0b0b0c;
+    --superficie: #161517;
+    --superficie-2: #211f21;
+    --borda: #332f31;
+    --texto: #f3ece9;
+    --texto-2: #ada3a1;
+    --primaria: color-mix(in srgb, var(--primaria-app, #2f6fed) 80%, white);
+    --primaria-texto: #1a0f10;
+    --primaria-suave: color-mix(in srgb, var(--primaria-app, #2f6fed) 25%, #0b0b0c);
     --perigo: #ff6b6b;
     --perigo-suave: #3a1e22;
     --aviso: #e0a84a;
@@ -47,15 +48,15 @@
 
 :root[data-tema='escuro'] {
   color-scheme: dark;
-  --fundo: #111418;
-  --superficie: #1a1e24;
-  --superficie-2: #232831;
-  --borda: #2e3440;
-  --texto: #e8ebf0;
-  --texto-2: #9aa3b2;
-  --primaria: color-mix(in srgb, var(--primaria-app, #2f6fed) 65%, white);
-  --primaria-texto: #0b1220;
-  --primaria-suave: color-mix(in srgb, var(--primaria-app, #2f6fed) 25%, #111418);
+  --fundo: #0b0b0c;
+  --superficie: #161517;
+  --superficie-2: #211f21;
+  --borda: #332f31;
+  --texto: #f3ece9;
+  --texto-2: #ada3a1;
+  --primaria: color-mix(in srgb, var(--primaria-app, #2f6fed) 80%, white);
+  --primaria-texto: #1a0f10;
+  --primaria-suave: color-mix(in srgb, var(--primaria-app, #2f6fed) 25%, #0b0b0c);
   --perigo: #ff6b6b;
   --perigo-suave: #3a1e22;
   --aviso: #e0a84a;

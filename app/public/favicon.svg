@@ -1,22 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Ícone do Studio LS: calendário com uma sobrancelha. Cor de fundo = corPrimaria (app.config.ts). -->
-  <rect width="512" height="512" rx="112" fill="#8e4ec6"/>
+  <!-- Ícone do Studio LS: calendário rose gold com sobrancelha, sobre o preto da marca (corFundo em app.config.ts). -->
+  <defs>
+    <linearGradient id="rosegold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d3c9"/>
+      <stop offset="0.5" stop-color="#d4a093"/>
+      <stop offset="1" stop-color="#b76e79"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0b0b0c"/>
   <!-- corpo do calendário -->
-  <rect x="132" y="150" width="248" height="232" rx="34" fill="#ffffff"/>
+  <rect x="132" y="150" width="248" height="232" rx="34" fill="url(#rosegold)"/>
   <!-- faixa do topo -->
-  <rect x="132" y="206" width="248" height="12" fill="#8e4ec6" opacity="0.35"/>
+  <rect x="132" y="206" width="248" height="12" fill="#0b0b0c" opacity="0.3"/>
   <!-- argolas -->
-  <rect x="186" y="118" width="28" height="64" rx="14" fill="#ffffff" stroke="#8e4ec6" stroke-width="10"/>
-  <rect x="298" y="118" width="28" height="64" rx="14" fill="#ffffff" stroke="#8e4ec6" stroke-width="10"/>
-  <!-- sobrancelha: grossa na parte interna, arco alto, cauda fina -->
+  <rect x="186" y="118" width="28" height="64" rx="14" fill="#f2d3c9" stroke="#0b0b0c" stroke-width="10"/>
+  <rect x="298" y="118" width="28" height="64" rx="14" fill="#e6bcb0" stroke="#0b0b0c" stroke-width="10"/>
   <!-- olho fechado com cílios -->
-  <g fill="none" stroke="#8e4ec6" stroke-width="10" stroke-linecap="round">
+  <g fill="none" stroke="#0b0b0c" stroke-width="10" stroke-linecap="round">
     <path d="M196 318 Q 260 356 324 318"/>
     <path d="M222 333 L 214 350"/>
     <path d="M260 340 L 260 358"/>
     <path d="M298 333 L 306 350"/>
   </g>
-  <path transform="translate(0 -40)" fill="#8e4ec6" d="M170 322
+  <!-- sobrancelha: grossa na parte interna, arco alto, cauda fina -->
+  <path transform="translate(0 -40)" fill="#0b0b0c" d="M170 322
     C 196 278, 252 248, 298 252
     C 322 254, 340 270, 350 300
     C 334 286, 316 280, 298 282
