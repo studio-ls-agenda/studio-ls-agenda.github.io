@@ -2,12 +2,17 @@
 // Regras: nada é apagado de verdade (exclusão lógica via status); toda gravação carimba
 // atualizado_em e entra na fila, que o motor de sincronização envia quando houver internet.
 import { abrirBanco } from './db';
-import type { Config, Entidade, Item, ItemFila, Registro } from '../dominio/tipos';
+import type { Atendimento, Cliente, Config, DiaEspecial, Entidade, Expediente, ItemFila, Procedimento, Registro } from '../dominio/tipos';
+import { expedientePadrao, ID_EXPEDIENTE, novoProcedimento, PROCEDIMENTOS_INICIAIS } from '../dominio/cadastros';
 import { CONFIG_PADRAO, ENTIDADES } from '../dominio/tipos';
 
 /** ► Nova entidade: acrescente aqui o tipo correspondente. */
 export type MapaEntidades = {
-  itens: Item;
+  procedimentos: Procedimento;
+  clientes: Cliente;
+  atendimentos: Atendimento;
+  expediente: Expediente;
+  dias_especiais: DiaEspecial;
 };
 
 export const novoId = (): string => crypto.randomUUID();
@@ -210,9 +215,18 @@ export async function salvarConfig(parcial: Partial<Config>) {
  * Executado ao abrir o app. Use para criar registros padrão (com ids FIXOS, para não duplicar
  * ao restaurar da planilha) ou migrar dados antigos uma única vez (guardando uma marca com salvarInterno).
  */
-export async function garantirDadosIniciais(_agora = new Date()) {
-  // Exemplo:
-  // if (!(await buscar('itens', 'boas-vindas'))) await salvar('itens', { id: 'boas-vindas', ... });
+export async function garantirDadosIniciais() {
+  // Só uma vez por aparelho: se ela apagar um procedimento padrão, ele não volta sozinho.
+  // Data antiga de propósito: num aparelho novo, a versão que já está na planilha (editada) sempre vence.
+  const agora = new Date('2000-01-01T00:00:00Z');
+  if (await lerInterno<boolean>('_dados_iniciais')) return;
+  const alteracoes: Alteracao[] = [];
+  for (const p of PROCEDIMENTOS_INICIAIS) {
+    if (!(await buscar('procedimentos', p.id))) alteracoes.push({ entidade: 'procedimentos', registro: novoProcedimento(p, agora) });
+  }
+  if (!(await buscar('expediente', ID_EXPEDIENTE))) alteracoes.push({ entidade: 'expediente', registro: expedientePadrao(agora) });
+  if (alteracoes.length) await gravar(alteracoes, agora);
+  await salvarInterno('_dados_iniciais', true);
 }
 
 /** RS09 — pede ao navegador para não apagar os dados locais. */

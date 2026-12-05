@@ -11,11 +11,38 @@ var VERSAO_API = 1;
 // Campos novos entram SEMPRE no fim da lista (antes de _recebido_em), com migração em garantirEstrutura().
 var ESQUEMA = {
   // ► Nova entidade: acrescente aqui (mesmos campos do tipo em app/src/dominio/tipos.ts).
-  itens: {
-    aba: 'ITENS',
+  procedimentos: {
+    aba: 'PROCEDIMENTOS',
     campos: [
-      ['id', 's'], ['titulo', 's'], ['descricao', 's'], ['data', 's?'], ['hora', 's?'], ['status', 's'],
+      ['id', 's'], ['nome', 's'], ['duracao_min', 'n'], ['valor', 'n'], ['cor', 's'], ['ordem', 'n'], ['status', 's'],
       ['criado_em', 's'], ['atualizado_em', 's'],
+    ],
+  },
+  clientes: {
+    aba: 'CLIENTES',
+    campos: [
+      ['id', 's'], ['nome', 's'], ['telefone', 's'], ['observacoes', 's'], ['status', 's'],
+      ['criado_em', 's'], ['atualizado_em', 's'],
+    ],
+  },
+  atendimentos: {
+    aba: 'ATENDIMENTOS',
+    campos: [
+      ['id', 's'], ['data', 's'], ['inicio', 's'], ['duracao_min', 'n'], ['procedimento_id', 's'], ['cliente_id', 's'],
+      ['valor', 'n'], ['situacao', 's'], ['observacao', 's'], ['criado_em', 's'], ['atualizado_em', 's'],
+    ],
+  },
+  expediente: {
+    aba: 'HORARIO',
+    campos: [
+      ['id', 's'], ['dias', 'j'], ['inicio', 's'], ['fim', 's'], ['almoco_inicio', 's?'], ['almoco_fim', 's?'],
+      ['criado_em', 's'], ['atualizado_em', 's'],
+    ],
+  },
+  dias_especiais: {
+    aba: 'DIAS_ESPECIAIS',
+    campos: [
+      ['id', 's'], ['data', 's'], ['tipo', 's'], ['motivo', 's'], ['criado_em', 's'], ['atualizado_em', 's'],
     ],
   },
 };

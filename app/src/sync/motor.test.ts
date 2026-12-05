@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { abrirBanco, fecharBanco, NOME_BANCO } from '../dados/db';
 import { buscar, lerInterno, listarFila, salvar, salvarInterno } from '../dados/repositorio';
-import { novoItem } from '../dominio/itens';
+import { expedientePadrao, novoAtendimento, novoCliente } from '../dominio/cadastros';
 import { baixarTudo, decodificarCodigo, lerEstadoSync, sincronizar } from './motor';
 
 const require = createRequire(import.meta.url);
@@ -41,7 +41,7 @@ beforeEach(async () => {
 });
 
 const item = (id: string, titulo: string, atualizado = '2026-01-01T10:00:00.000Z') =>
-  ({ ...novoItem({ id, titulo }), atualizado_em: atualizado, criado_em: atualizado });
+  ({ ...novoCliente({ id, nome: titulo }), atualizado_em: atualizado, criado_em: atualizado });
 
 describe('código de conexão', () => {
   it('decodifica o formato APP1', () => {
@@ -53,63 +53,67 @@ describe('código de conexão', () => {
 
 describe('núcleo do backend', () => {
   it('linha ↔ registro preserva tipos', () => {
-    const reg = { ...item('a', 'x'), data: null, hora: '10:00' };
-    expect(nucleo.linhaParaRegistro('itens', nucleo.registroParaLinha('itens', reg, 'T'))).toEqual(reg);
+    const reg = { ...item('a', 'x'), telefone: '85 99999-0000' };
+    expect(nucleo.linhaParaRegistro('clientes', nucleo.registroParaLinha('clientes', reg, 'T'))).toEqual(reg);
+    const exp = { ...expedientePadrao(), almoco_inicio: null, almoco_fim: null };
+    expect(nucleo.linhaParaRegistro('expediente', nucleo.registroParaLinha('expediente', exp, 'T'))).toEqual(exp);
+    const at = novoAtendimento({ id: 'x', data: '2026-12-08', inicio: '09:00', duracao_min: 90, valor: 62.5, cliente_id: 'c', procedimento_id: 'p' });
+    expect(nucleo.linhaParaRegistro('atendimentos', nucleo.registroParaLinha('atendimentos', at, 'T'))).toEqual(at);
   });
   it('versão antiga não sobrescreve a mais nova', () => {
-    outroAparelhoEnvia('itens', item('a', 'nova', '2026-01-01T12:00:00.000Z'));
-    outroAparelhoEnvia('itens', item('a', 'velha', '2026-01-01T09:00:00.000Z'));
-    expect(tabelas.itens.linhas()[0][1]).toBe('nova');
+    outroAparelhoEnvia('clientes', item('a', 'nova', '2026-01-01T12:00:00.000Z'));
+    outroAparelhoEnvia('clientes', item('a', 'velha', '2026-01-01T09:00:00.000Z'));
+    expect(tabelas.clientes.linhas()[0][1]).toBe('nova');
   });
 });
 
 describe('sincronização', () => {
   it('envia a fila local e a esvazia', async () => {
-    await salvar('itens', item('i1', 'Primeiro'));
+    await salvar('clientes', item('i1', 'Primeiro'));
     await sincronizar();
     expect(await listarFila()).toHaveLength(0);
-    expect(tabelas.itens.linhas().map((l: string[]) => l[1])).toEqual(['Primeiro']);
+    expect(tabelas.clientes.linhas().map((l: string[]) => l[1])).toEqual(['Primeiro']);
     expect(lerEstadoSync().status).toBe('sincronizado');
   });
 
   it('recebe o que outro aparelho enviou, sem devolver à fila', async () => {
-    outroAparelhoEnvia('itens', item('i9', 'Do celular'));
+    outroAparelhoEnvia('clientes', item('i9', 'Do celular'));
     await sincronizar();
-    expect((await buscar('itens', 'i9'))?.titulo).toBe('Do celular');
+    expect((await buscar('clientes', 'i9'))?.nome).toBe('Do celular');
     expect(await listarFila()).toHaveLength(0);
   });
 
   it('token inválido vira erro e mantém a fila', async () => {
     await salvarInterno('_conexao', { url: 'https://exemplo/exec', token: 'errado' });
-    await salvar('itens', item('i1', 'x'));
+    await salvar('clientes', item('i1', 'x'));
     await sincronizar();
     expect(lerEstadoSync().status).toBe('erro');
     expect(await listarFila()).toHaveLength(1);
   });
 
   it('envia em lotes', async () => {
-    for (let n = 0; n < 120; n++) await salvar('itens', item(`i${n}`, `item ${n}`));
+    for (let n = 0; n < 120; n++) await salvar('clientes', item(`i${n}`, `item ${n}`));
     await sincronizar();
     expect(await listarFila()).toHaveLength(0);
-    expect(tabelas.itens.linhas()).toHaveLength(120);
+    expect(tabelas.clientes.linhas()).toHaveLength(120);
   });
 
   it('"baixar tudo" restaura um aparelho vazio', async () => {
-    outroAparelhoEnvia('itens', item('i1', 'a'));
+    outroAparelhoEnvia('clientes', item('i1', 'a'));
     await sincronizar();
-    await (await abrirBanco()).clear('itens');
+    await (await abrirBanco()).clear('clientes');
     await baixarTudo();
-    expect((await buscar('itens', 'i1'))?.titulo).toBe('a');
+    expect((await buscar('clientes', 'i1'))?.nome).toBe('a');
   });
 });
 
 describe('entidade nova numa versão nova do app', () => {
   it('se o aparelho não conhecia a entidade na última sincronização, baixa tudo uma vez', async () => {
-    outroAparelhoEnvia('itens', item('n1', 'Criado antes de o aparelho se atualizar'));
+    outroAparelhoEnvia('clientes', item('n1', 'Criado antes de o aparelho se atualizar'));
     await salvarInterno('_cursor', '2999-01-01T00:00:00.000Z'); // cursor já passou do registro
-    await salvarInterno('_entidades', []); // versão antiga: não conhecia "itens"
+    await salvarInterno('_entidades', []); // versão antiga: não conhecia "clientes"
     await sincronizar();
-    expect((await buscar('itens', 'n1'))?.titulo).toBe('Criado antes de o aparelho se atualizar');
-    expect(await lerInterno<string[]>('_entidades')).toContain('itens');
+    expect((await buscar('clientes', 'n1'))?.nome).toBe('Criado antes de o aparelho se atualizar');
+    expect(await lerInterno<string[]>('_entidades')).toContain('clientes');
   });
 });

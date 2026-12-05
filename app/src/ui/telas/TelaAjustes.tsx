@@ -8,6 +8,7 @@ import { APP } from '../../app.config';
 import { descreverUltimaSync, ROTULO_STATUS, useSync } from '../../sync/ganchos';
 import { useEstado } from '../estado';
 import { aplicarTema } from '../tema';
+import { CartaoHorario } from './CartaoHorario';
 
 export function TelaAjustes() {
   return (
@@ -16,8 +17,9 @@ export function TelaAjustes() {
         <h1>Ajustes</h1>
       </header>
       <div class="conteudo ajustes">
-        <CartaoGoogle />
+        <CartaoHorario />
         <CartaoPreferencias />
+        <CartaoGoogle />
         <CartaoAparelho />
       </div>
     </>
@@ -164,6 +166,13 @@ function CartaoPreferencias() {
               </button>
             ))}
           </div>
+        </label>
+        <label>
+          <span>Mostrar valores (R$)</span>
+          <span class="interruptor">
+            <input type="checkbox" checked={config.mostrar_valores} onChange={(e) => mudar({ mostrar_valores: e.currentTarget.checked })} />
+            <small>{config.mostrar_valores ? 'Aparecem na agenda' : 'Ocultos (bom quando a cliente olha a tela)'}</small>
+          </span>
         </label>
         <label>
           <span>A semana começa no</span>

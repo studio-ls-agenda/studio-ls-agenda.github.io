@@ -1,0 +1,293 @@
+/* ============ Agenda (Dia / Semana / Mês) — pensada primeiro para o celular ============ */
+.agenda-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px 6px;
+  max-width: 860px;
+  width: 100%;
+}
+.agenda-nav { display: flex; align-items: center; gap: 4px; }
+.agenda-titulo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.agenda-titulo strong { font-size: 23px; font-weight: 700; line-height: 1.15; }
+.agenda-titulo > span { display: flex; align-items: center; gap: 8px; color: var(--texto-2); font-size: 15px; min-height: 30px; }
+.chip-hoje {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--primaria-suave);
+  color: var(--primaria);
+  font-size: 14px;
+  font-weight: 600;
+}
+.conteudo.agenda { max-width: 860px; width: 100%; padding-top: 4px; }
+
+.botao.pequeno { min-height: 40px; padding: 0 14px; font-size: 15px; }
+.botao.pequeno svg { width: 18px; height: 18px; }
+
+/* ---- Dia ---- */
+.dia-resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--texto-2);
+  font-size: 15px;
+}
+.faixa-aviso {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  font-size: 15px;
+}
+
+.slots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.slot {
+  --altura: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--altura);
+  padding: 6px 14px 6px 0;
+  border-radius: 14px;
+  text-align: left;
+}
+.slot-hora {
+  flex: none;
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.slot-hora small { font-size: 12.5px; font-weight: 500; color: var(--texto-2); }
+.slot-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.slot-corpo strong { font-size: 18px; font-weight: 650; overflow-wrap: anywhere; }
+.slot-corpo small { color: var(--texto-2); font-size: 15px; }
+
+.slot-livre { border: 1.5px dashed var(--borda); color: var(--texto-2); }
+.slot-livre .slot-hora { color: var(--texto); }
+.slot-livre svg { width: 22px; height: 22px; color: var(--primaria); flex: none; }
+.slot-livre.passado { opacity: 0.45; }
+.slot-livre:active { background: var(--primaria-suave); }
+
+.slot-atendimento {
+  /* altura proporcional à duração: 1h ocupa o espaço de 2 horários */
+  min-height: calc(var(--blocos, 1) * var(--altura) + (var(--blocos, 1) - 1) * 6px);
+  align-items: flex-start;
+  padding-top: 12px;
+  background: color-mix(in srgb, var(--cor) 16%, var(--superficie));
+  border-left: 6px solid var(--cor);
+}
+.slot-atendimento .slot-hora { width: 62px; }
+.slot-atendimento.concluido { background: var(--superficie); }
+.slot-atendimento.faltou { background: var(--superficie); border-left-style: dashed; }
+.slot-atendimento.faltou strong { text-decoration: line-through; color: var(--texto-2); }
+
+.slot-faixa { min-height: 44px; background: var(--superficie-2); color: var(--texto-2); }
+.slot-faixa .slot-hora { font-size: 16px; color: var(--texto-2); }
+.slot-faixa .slot-corpo { flex-direction: row; align-items: baseline; gap: 8px; font-weight: 600; }
+.slot-faixa.almoco {
+  background: repeating-linear-gradient(135deg, var(--superficie-2) 0 10px, transparent 10px 20px);
+  border: 1px solid var(--borda);
+}
+
+.slot.agora { box-shadow: inset 4px 0 0 var(--primaria), 0 0 0 2px var(--primaria); }
+
+.selo {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.selo svg { width: 15px; height: 15px; }
+.selo.concluido { background: color-mix(in srgb, var(--sucesso) 20%, transparent); color: var(--sucesso); }
+.selo.faltou { background: color-mix(in srgb, var(--aviso) 20%, transparent); color: var(--aviso); }
+
+/* ---- Bolinhas de vaga (semana e mês) ---- */
+.bola {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex: none;
+}
+.bola.com-vaga { background: var(--primaria); color: var(--primaria-texto); }
+.bola.sem-vaga { background: color-mix(in srgb, var(--texto-2) 45%, transparent); color: var(--texto); }
+.bola.vazia { visibility: hidden; }
+
+/* ---- Semana ---- */
+.semana { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dia-semana {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  text-align: left;
+}
+.dia-semana.hoje { border: 2px solid var(--primaria); }
+.dia-semana.passado { opacity: 0.6; }
+.dia-semana.folga, .dia-semana.bloqueado { background: transparent; }
+.dia-semana-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dia-semana-topo strong { font-size: 18px; }
+.dia-semana-topo em { font-style: normal; color: var(--primaria); font-weight: 600; font-size: 15px; }
+.dia-semana-estado { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-2); font-size: 15px; }
+.dia-semana-estado .bola { min-width: 14px; height: 14px; padding: 0; }
+.dia-semana-lista { display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.dia-semana-lista > span { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dia-semana-lista b { font-variant-numeric: tabular-nums; }
+.dia-semana-lista .faltou { text-decoration: line-through; color: var(--texto-2); }
+
+/* ---- Mês ---- */
+.mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.mes-letra { text-align: center; font-size: 13px; font-weight: 700; color: var(--texto-2); padding-bottom: 4px; }
+.mes-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  min-height: 62px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: var(--superficie);
+}
+.mes-dia.fora { background: transparent; }
+.mes-dia.passado { background: transparent; color: var(--texto-2); }
+.mes-dia.hoje { outline: 2px solid var(--primaria); outline-offset: -2px; }
+.mes-numero { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.mes-dia small { font-size: 12.5px; color: var(--texto-2); }
+.mes-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 0; font-size: 15px; color: var(--texto-2); }
+.mes-legenda > span { display: inline-flex; align-items: center; gap: 8px; }
+.mes-legenda .bola { min-width: 16px; height: 16px; padding: 0; }
+.mes-legenda .dica { flex-basis: 100%; font-size: 14px; }
+.mes-totais h2 { font-size: 18px; margin-bottom: 8px; }
+.mes-totais p { margin: 0; }
+.mes-procedimentos { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mes-procedimentos li { display: flex; align-items: center; gap: 8px; }
+
+/* ---- Formulário de atendimento ---- */
+.rotulo-campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 650; color: var(--texto-2); }
+.rotulo-campo .campo { width: 130px; }
+.escolhida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 6px 10px 16px;
+  border-radius: 12px;
+  background: var(--primaria-suave);
+}
+.escolhida > span { display: flex; flex-direction: column; }
+.escolhida strong { font-size: 18px; }
+.escolhida small { color: var(--texto-2); font-size: 14px; }
+.escolher-cliente { display: flex; flex-direction: column; gap: 6px; }
+.sugestoes { display: flex; flex-direction: column; gap: 4px; }
+.sugestao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: var(--toque);
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+  text-align: left;
+}
+.sugestao small { color: var(--texto-2); font-size: 14px; }
+.sugestao.nova { color: var(--primaria); font-weight: 600; background: transparent; border: 1.5px dashed var(--primaria); }
+
+.procedimentos-escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.procedimento-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--borda);
+  border-left: 6px solid var(--cor);
+  text-align: left;
+}
+.procedimento-opcao strong { font-size: 16px; line-height: 1.2; }
+.procedimento-opcao small { color: var(--texto-2); font-size: 14px; }
+.procedimento-opcao[aria-pressed='true'] { background: color-mix(in srgb, var(--cor) 22%, var(--superficie)); border-color: var(--cor); }
+
+.horas-escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; }
+.horas-escolha .chip { justify-content: center; padding: 0; font-variant-numeric: tabular-nums; }
+.formulario .link { margin: 0; align-self: flex-start; }
+
+.botao.whatsapp { background: #25d366; color: #06291a; text-decoration: none; }
+
+.historico { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.historico button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--superficie-2);
+  text-align: left;
+  font-size: 15px;
+}
+.historico button > span { flex: 1; min-width: 0; }
+.historico small { color: var(--texto-2); font-size: 13px; }
+.historico small.cancelado, .historico small.faltou { color: var(--aviso); }
+
+/* ---- Listas de cadastro ---- */
+.avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primaria-suave);
+  color: var(--primaria);
+  font-weight: 700;
+  font-size: 18px;
+}
+.linha-item.servico { border-left: 6px solid var(--cor); }
+
+/* ---- Ajustes: horário ---- */
+.horario { display: flex; flex-direction: column; gap: 22px; }
+.horario .rotulo-campo { margin-bottom: 8px; }
+.horario .dias-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+.horario .dias-semana button { width: auto; height: 46px; padding: 0; border-radius: 12px; font-size: 13.5px; }
+.campo-hora-sel { font-variant-numeric: tabular-nums; }
+
+/* ---- Tablet (telas largas): mais espaço ---- */
+@media (min-width: 900px) {
+  .agenda-topo { flex-direction: row; align-items: center; padding: 20px 28px 8px; }
+  .agenda-topo .segmentado { width: 300px; flex: none; }
+  .agenda-nav { flex: 1; }
+  .mes-dia { min-height: 84px; }
+  .mes-numero { font-size: 19px; }
+}

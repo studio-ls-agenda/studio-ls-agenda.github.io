@@ -124,3 +124,49 @@ export const IconeAlerta = (p: Props) => (
     <path d="M12 9v4M12 17h.01" />
   </Base>
 );
+
+export const IconeSobrancelha = (p: Props) => (
+  <Base {...p}>
+    <path d="M3 13c3-4.5 8.5-6.5 13-5.5 2.3.5 4 2 5 4-2-1.4-4-1.9-6-1.7-4 .3-7.5 2.2-10.5 5" />
+    <path d="M7 18.5q5 2.5 10 0" />
+  </Base>
+);
+
+export const IconeVoltar = (p: Props) => (
+  <Base {...p}>
+    <path d="M15 5l-7 7 7 7" />
+  </Base>
+);
+
+export const IconeAvancar = (p: Props) => (
+  <Base {...p}>
+    <path d="M9 5l7 7-7 7" />
+  </Base>
+);
+
+export const IconeCadeado = (p: Props) => (
+  <Base {...p}>
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+    <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+  </Base>
+);
+
+export const IconeCheck = (p: Props) => (
+  <Base {...p}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Base>
+);
+
+export const IconeMensagem = (p: Props) => (
+  <Base {...p}>
+    <path d="M4 20l1.3-3.9A8 8 0 1 1 8.6 19z" />
+    <path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width={2.6} />
+  </Base>
+);
+
+export const IconeBusca = (p: Props) => (
+  <Base {...p}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.5 4.5" />
+  </Base>
+);

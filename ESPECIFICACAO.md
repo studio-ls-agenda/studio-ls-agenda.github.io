@@ -1,6 +1,6 @@
 # Studio LS — Especificação (proposta inicial)
 
-> Versão 0.1 · 05/12/2026 · Status: **rascunho para conversar com a designer** (ver §6 — perguntas em aberto)
+> Versão 0.2 · 05/12/2026 · Status: **primeira versão montada (surpresa para a designer)** — ajustar depois da conversa com ela
 
 ---
 
@@ -15,6 +15,14 @@
 | D5 | Google | **Depois.** Quando ela der acesso à conta Gmail dela, ligamos a planilha (backup + celular e tablet juntos) já na conta dela — sem precisar transferir nada |
 | D6 | Visual | Cor e ícone **provisórios** (roxo); trocar quando chegar a identidade da marca |
 | D7 | Hospedagem | GitHub Pages, num endereço só do app (ver ARQUITETURA.md) |
+| D8 | Marca | Fundo preto + rose gold (`#b76e79`); tema escuro por padrão; abertura animada ao abrir o app |
+| D9 | Serviços iniciais | Design simples (30 min), Design com henna (1h), Micropigmentação (2h) — durações **estimadas**, valores **em branco** (editáveis em Serviços) |
+| D10 | Horário padrão | Terça a sábado, 8h às 19h, de 30 em 30 min, almoço 12h–13h — tudo editável em Ajustes |
+| D11 | Dias extras | Domingo/segunda ocasionais: “Abrir este dia” na agenda (sem mudar o horário fixo) |
+| D12 | Profissionais | Uma designer só: dois atendimentos não podem se sobrepor |
+| D13 | Bloquear dia | Botão no dia. Se já houver agendamentos, pergunta: cancelar os agendamentos ou bloquear só os horários livres |
+| D14 | Mês | Bolinha **rose gold** = dia com vaga; **cinza** = sem vaga (lotado, folga ou bloqueado); número = atendimentos |
+| D15 | Valores | Podem ficar ocultos (Ajustes → Mostrar valores), para quando a cliente olha a tela |
 
 ---
 
@@ -140,6 +148,8 @@ Na ordem em que ela pensa:
 ---
 
 ## 6. Perguntas em aberto (para conversar com ela)
+
+> Já decidido na versão 0.2: 2 (horário), 3 (uma designer), 4 (cadastro de clientes com telefone e histórico), 5 (botão WhatsApp) e 8 (ocultar valores).
 
 1. **Lista de procedimentos**: quais são, quanto custa e **quanto tempo dura** cada um?
 2. **Horário de trabalho**: quais dias e horários? Tem intervalo de almoço fixo?

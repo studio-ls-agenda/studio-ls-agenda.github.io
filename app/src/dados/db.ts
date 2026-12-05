@@ -3,10 +3,14 @@
 // ► Nova entidade? Acrescente a loja em AppDB e crie-a num bloco `if (versaoAntiga < N)`,
 //   aumentando VERSAO. Nunca altere blocos antigos (os aparelhos já instalados dependem deles).
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Item, ItemFila } from '../dominio/tipos';
+import type { Atendimento, Cliente, DiaEspecial, Expediente, ItemFila, Procedimento } from '../dominio/tipos';
 
 export interface AppDB extends DBSchema {
-  itens: { key: string; value: Item };
+  procedimentos: { key: string; value: Procedimento };
+  clientes: { key: string; value: Cliente };
+  atendimentos: { key: string; value: Atendimento };
+  expediente: { key: string; value: Expediente };
+  dias_especiais: { key: string; value: DiaEspecial };
   fila_sync: { key: string; value: ItemFila; indexes: { registro_id: string } };
   config: { key: string; value: { chave: string; valor: unknown } };
 }
@@ -23,7 +27,9 @@ export function abrirBanco(): Promise<IDBPDatabase<AppDB>> {
   conexao ??= openDB<AppDB>(NOME_BANCO, VERSAO, {
     upgrade(db, versaoAntiga) {
       if (versaoAntiga < 1) {
-        db.createObjectStore('itens', { keyPath: 'id' });
+        for (const loja of ['procedimentos', 'clientes', 'atendimentos', 'expediente', 'dias_especiais'] as const) {
+          db.createObjectStore(loja, { keyPath: 'id' });
+        }
         db.createObjectStore('fila_sync', { keyPath: 'id' }).createIndex('registro_id', 'registro_id');
         db.createObjectStore('config', { keyPath: 'chave' });
       }

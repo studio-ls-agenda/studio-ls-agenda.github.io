@@ -6,49 +6,68 @@ import { BotaoNovo, type OpcaoNovo } from './layout/BotaoNovo';
 import { AvisoAtualizacao } from './layout/AvisoAtualizacao';
 import { AvisoDesfazer } from './componentes/AvisoDesfazer';
 import { Dialogo } from './componentes/Dialogo';
+import { Abertura } from './componentes/Abertura';
 import { ProvedorEstado, useEstado, type Painel } from './estado';
-import { TelaInicio } from './telas/TelaInicio';
-import { TelaItens } from './telas/TelaItens';
+import { TelaAgenda } from './telas/TelaAgenda';
+import { TelaClientes, TelaServicos } from './telas/TelaCadastros';
 import { TelaAjustes } from './telas/TelaAjustes';
-import { FormItem } from './paineis/FormItem';
-import { IconeLista } from './icones';
+import { FormAtendimento } from './paineis/FormAtendimento';
+import { FormCliente } from './paineis/FormCliente';
+import { FormProcedimento } from './paineis/FormProcedimento';
+import { IconeCalendario, IconeEquipe, IconeSobrancelha } from './icones';
+import { useEstadoAgenda } from './dadosAgenda';
 
 /** ► Nova tela: acrescente aqui (e em TELAS/MENU, em rotas.ts). */
 const TELA: Record<Tela, () => JSX.Element> = {
-  inicio: TelaInicio,
-  itens: TelaItens,
+  agenda: TelaAgenda,
+  clientes: TelaClientes,
+  servicos: TelaServicos,
   config: TelaAjustes,
 };
 
 /** ► Novo painel: título e conteúdo de cada tipo declarado em estado.tsx. */
 function tituloPainel(p: Painel): string {
   switch (p.tipo) {
-    case 'item':
-      return p.id ? 'Item' : 'Novo item';
+    case 'atendimento':
+      return p.id ? 'Atendimento' : 'Marcar horário';
+    case 'cliente':
+      return p.id ? 'Cliente' : 'Nova cliente';
+    case 'procedimento':
+      return p.id ? 'Serviço' : 'Novo serviço';
   }
 }
 
 function ConteudoPainel({ painel }: { painel: Painel }) {
   switch (painel.tipo) {
-    case 'item':
-      return <FormItem id={painel.id} />;
+    case 'atendimento':
+      return <FormAtendimento id={painel.id} data={painel.data} hora={painel.hora} cliente_id={painel.cliente_id} />;
+    case 'cliente':
+      return <FormCliente id={painel.id} />;
+    case 'procedimento':
+      return <FormProcedimento id={painel.id} />;
   }
 }
 
 function Estrutura() {
   const tela = useTela();
   const { painel, abrirPainel, fecharPainel } = useEstado();
+  const agenda = useEstadoAgenda();
   const Conteudo = TELA[tela];
 
-  /** ► Opções do botão "+" (com uma só, ele cria direto). */
-  const opcoesNovo: OpcaoNovo[] = [{ rotulo: 'Item', Icone: IconeLista, acao: () => abrirPainel({ tipo: 'item' }) }];
+  /** O "+" de cada tela cria o que faz sentido nela. */
+  const opcoesNovo: Record<Tela, OpcaoNovo[]> = {
+    agenda: [{ rotulo: 'Marcar horário', Icone: IconeCalendario, acao: () => abrirPainel({ tipo: 'atendimento', data: agenda.data ?? undefined }) }],
+    clientes: [{ rotulo: 'Nova cliente', Icone: IconeEquipe, acao: () => abrirPainel({ tipo: 'cliente' }) }],
+    servicos: [{ rotulo: 'Novo serviço', Icone: IconeSobrancelha, acao: () => abrirPainel({ tipo: 'procedimento' }) }],
+    config: [],
+  };
 
   return (
     <div class="estrutura">
       <MenuLateral atual={tela} />
       <main class="principal">
         <Conteudo />
-        {tela !== 'config' && <BotaoNovo opcoes={opcoesNovo} />}
+        <BotaoNovo opcoes={opcoesNovo[tela]} />
       </main>
       {painel && (
         <PainelLateral titulo={tituloPainel(painel)} aoFechar={fecharPainel}>
@@ -67,6 +86,7 @@ export function App() {
       <AvisoDesfazer />
       <AvisoAtualizacao />
       <Dialogo />
+      <Abertura />
     </ProvedorEstado>
   );
 }

@@ -3,7 +3,10 @@ import { createContext, type ComponentChildren } from 'preact';
 import { useCallback, useContext, useMemo, useRef, useState } from 'preact/hooks';
 
 /** ► Novo formulário/painel: acrescente um tipo aqui e trate em App.tsx (título e conteúdo). */
-export type Painel = { tipo: 'item'; id?: string };
+export type Painel =
+  | { tipo: 'atendimento'; id?: string; data?: string; hora?: string; cliente_id?: string }
+  | { tipo: 'cliente'; id?: string }
+  | { tipo: 'procedimento'; id?: string };
 
 export interface Aviso {
   texto: string;
